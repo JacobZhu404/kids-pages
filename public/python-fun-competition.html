@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="小萝卜的宝藏大陆 3.2：python趣味编程 2026备考教程（小学高年级组）。">
+<meta name="description" content="朱恩言的宝藏大陆 3.2：python趣味编程 2026备考教程（小学高年级组）。">
 <meta name="theme-color" content="#4263eb">
-<meta property="og:title" content="python趣味编程 2026 · 小萝卜的宝藏大陆 3.2">
+<meta property="og:title" content="python趣味编程 2026 · 朱恩言的宝藏大陆 3.2">
 <meta property="og:description" content="python趣味编程 2026备考教程：Python 基础、闯关指令、字符串与列表字典练习。">
 <title>3.2 python趣味编程 2026</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -31,86 +31,27 @@ body.toc-open #toc-backdrop{opacity:1;pointer-events:auto}
 </style>
 
 <meta name="twitter:card" content="summary">
+
+
+<style>
+.level{display:grid;grid-template-columns: minmax(0, 45%) minmax(0, 1fr);gap:24px;align-items:start;margin-top:16px}
+.level-map{overflow:hidden;border-radius:12px}
+.level-map img{display:block;max-width:none;height:auto}
+.level summary{cursor:pointer;color:var(--blue);font-weight:700;padding:8px 0}
+.level pre{white-space:pre;overflow:auto}
+@media(max-width:660px){.level{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
 <style id="kg-nav-style">
 #kg-nav{position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:46px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;box-sizing:border-box;}
 #kg-nav .kg-home{color:#0284c7;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;}
-#kg-nav.kg-nav-standalone{justify-content:flex-start;gap:16px;}
-#kg-nav.kg-nav-standalone~#kg-sidebar{display:none;}
-#kg-nav .kg-back{color:#475569;text-decoration:none;padding:4px 10px;border-radius:999px;font-size:12px;white-space:nowrap;}
-#kg-nav .kg-back:hover{background:#e0f2fe;color:#0284c7;}
-#kg-nav .kg-topics{display:flex;gap:6px;}
-#kg-nav .kg-topics a{color:#475569;text-decoration:none;padding:4px 10px;border-radius:999px;font-size:12px;white-space:nowrap;transition:background .15s,color .15s;}
-#kg-nav .kg-topics a:hover{background:#e0f2fe;color:#0284c7;}
-#kg-nav .kg-topics a.kg-active{background:#0ea5e9;color:#fff;}
 body{padding-top:46px;}
-@media(max-width:520px){#kg-nav .kg-home{font-size:13px;}#kg-nav .kg-topics a{padding:3px 7px;font-size:11px;}}
 
-/* 左侧目录：默认收起，悬停把手/移入滑出 */
-#kg-sidebar{position:fixed;left:0;top:46px;bottom:0;width:248px;background:#f8faff;border-right:1px solid #dce6f1;box-shadow:8px 0 28px rgba(32,48,71,.12);z-index:99990;overflow-y:auto;padding:30px 12px 28px;box-sizing:border-box;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;transform:translateX(-102%);transition:transform .24s cubic-bezier(.2,.7,.25,1);}
-body.kg-sb-open #kg-sidebar{transform:translateX(0);}
-#kg-sidebar::-webkit-scrollbar{width:6px;}
-#kg-sidebar::-webkit-scrollbar-thumb{background:#bae6fd;border-radius:3px;}
-#kg-sidebar .kg-sb-home{display:block;font-weight:800;font-size:14px;color:#3147b9;text-decoration:none;padding:9px 11px;border-radius:11px;background:#eaf0ff;margin-bottom:12px;transition:background .15s,transform .15s;}
-#kg-sidebar .kg-sb-home:hover{background:#dfe7ff;transform:translateY(-1px);}
-#kg-sidebar .kg-sb-topic{font-weight:800;font-size:12px;color:#50617a;padding:13px 10px 5px;letter-spacing:.02em;}
-#kg-sidebar a.kg-sb-page{display:block;font-size:13px;color:#35445b;text-decoration:none;padding:7px 10px;border-radius:8px;margin:2px 0;line-height:1.45;transition:background .15s,color .15s;}
-#kg-sidebar a.kg-sb-page:hover{background:#edf1ff;color:#344bc2;}
-#kg-sidebar a.kg-sb-page.kg-sb-active{background:#4263eb;color:#fff;font-weight:700;box-shadow:0 3px 10px #4263eb33;}
-#kg-sidebar a:focus-visible,#kg-sidebar button:focus-visible,#kg-sb-toggle:focus-visible{outline:3px solid #f0a323;outline-offset:2px;}
-/* ✕ 收起按钮 */
-#kg-sidebar #kg-sb-x{position:sticky;top:0;float:right;margin:-24px 0 0;width:22px;height:22px;border:none;border-radius:6px;background:#e0f2fe;color:#0369a1;font-size:12px;line-height:1;cursor:pointer;z-index:2;}
-#kg-sidebar #kg-sb-x:hover{background:#fecaca;color:#b91c1c;}
-/* ☰ 展开把手：收起时留在左缘 */
-#kg-sb-toggle{position:fixed;left:0;top:46px;bottom:0;width:20px;z-index:99989;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:transparent;}
-#kg-sb-toggle .kg-sb-tg-ic{display:block;writing-mode:vertical-rl;font-size:14px;color:#4058d8;background:rgba(255,255,255,.94);padding:10px 4px;border:1px solid #dce6f1;border-left:0;border-radius:0 9px 9px 0;box-shadow:0 3px 12px rgba(32,48,71,.14);transition:background .15s,color .15s;}
-#kg-sb-toggle:hover .kg-sb-tg-ic{background:#4263eb;color:#fff;}
-/* 半透明遮罩：展开时盖在内容上，点击可收起 */
-.kg-sb-mask{position:fixed;left:0;top:46px;right:0;bottom:0;background:rgba(15,23,42,.25);z-index:99988;opacity:0;pointer-events:none;transition:opacity .26s;}
-body.kg-sb-open .kg-sb-mask{opacity:1;pointer-events:auto;}
-/* 内容永远不左右移动：padding 固定，sidebar 覆盖在内容上方 */
-body{padding-left:24px;}
-@media(max-width:860px){#kg-sidebar{display:none;}#kg-sb-toggle{display:none;}.kg-sb-mask{display:none;}body{padding-left:0!important;}}
 </style>
-<link rel="stylesheet" href="assets/eggy.css">
 </head>
 <body>
 <!-- kg-nav-start -->
-<nav id="kg-nav">
-  <a class="kg-home" href="index.html">秘密基地</a>
-  <div class="kg-topics"><a href="index.html#topic-dfs">① DFS/BFS</a><a href="index.html#topic-tree">② 树基础</a><a href="index.html#topic-p11962">③ 树上漫步</a><a href="index.html#topic-cbt">④ 完全二叉树</a><a href="index.html#topic-full">⑤ 满二叉树</a><a href="digital-literacy.html">⑥ 数智素养</a><a href="index.html#topic-python-fun" class="kg-active">3.2 python趣味编程 2026</a></div>
-</nav>
+<nav id="kg-nav" aria-label="站点导航"><a class="kg-home" href="index.html">← 返回主页</a></nav>
 <!-- kg-nav-end -->
-<!-- kg-sb-start -->
-<button id="kg-sb-toggle" title="展开目录" aria-label="展开目录"><span class="kg-sb-tg-ic">☰</span></button>
-<div class="kg-sb-mask" id="kg-sb-mask"></div>
-<aside id="kg-sidebar">
-<button id="kg-sb-x" title="收起目录" aria-label="收起目录">✕</button>
-<a class="kg-sb-home" href="index.html">🏠 秘密基地</a>
-<div class="kg-sb-topic">📍 ① DFS/BFS</div>
-<a class="kg-sb-page" href="gesp6-dfs-bfs.html">· 千问 · 深搜广搜通关站</a>
-<a class="kg-sb-page" href="dsfs-bfs-walkthrough.html">· WorkBuddy · 深搜广搜</a>
-<a class="kg-sb-page" href="dfs-bfs/index.html">· TRAE · 深搜广搜互动</a>
-<div class="kg-sb-topic">📍 ② 树基础</div>
-<a class="kg-sb-page" href="gesp6-tree-intro.html">· 千问 · 树入门</a>
-<a class="kg-sb-page" href="gesp6-tree-basics.html">· WorkBuddy · 树基础</a>
-<a class="kg-sb-page" href="tree-basics/index.html">· TRAE · 树基础互动</a>
-<div class="kg-sb-topic">📍 ③ 树上漫步</div>
-<a class="kg-sb-page" href="gesp6-p11962-tutorial.html">· 千问 · 树上漫步</a>
-<a class="kg-sb-page" href="p11962-tree-walk.html">· WorkBuddy · 树上漫步</a>
-<a class="kg-sb-page" href="tree-stroll/index.html">· TRAE · 树上漫步互动</a>
-<div class="kg-sb-topic">📍 ④ 完全二叉树</div>
-<a class="kg-sb-page" href="gesp6-cbt-counter.html">· 千问 · 完全二叉计数</a>
-<a class="kg-sb-page" href="cbt-counter-tutorial.html">· WorkBuddy · 完全二叉计数</a>
-<a class="kg-sb-page" href="cbt-counter/index.html">· TRAE · 完全二叉计数互动</a>
-<div class="kg-sb-topic">📍 ⑤ 满二叉树</div>
-<a class="kg-sb-page" href="gesp6-full-tree-counter.html">· 千问 · 满二叉子树计数</a>
-<div class="kg-sb-topic">📍 ⑥ 数智素养</div>
-<a class="kg-sb-page" href="digital-literacy.html">· 数智素养 · 考试准备</a>
-<a class="kg-sb-page" href="digital-practice.html">· 数智素养 · 练习库</a>
-<div class="kg-sb-topic">📍 3.2 python趣味编程 2026</div>
-<a class="kg-sb-page kg-sb-active" href="python-fun-competition.html">· python趣味编程 2026</a>
-</aside>
-<!-- kg-sb-end -->
 
 <!-- This focused tutorial intentionally omits the shared mascot. -->
 <button id="toc-toggle" type="button" aria-controls="page-toc" aria-expanded="false">☰ 本页目录</button>
@@ -122,23 +63,23 @@ body{padding-left:24px;}
   <a class="toc-sub" href="#commands">平台闯关指令表</a>
   <a class="toc-sub" href="#route-demo">路线推演</a>
   <a href="#data-types">字符串、列表与字典</a>
-  <a href="#examples">例题练习</a>
+  <a href="#examples">看图闯关</a>
   <a href="#quiz">快问快答</a>
   <a href="#exam">考场策略</a>
 </aside>
 <header class="hero" id="top"><div class="wrap">
-  <div class="eyebrow">小萝卜的宝藏大陆 · 竞赛专题 3.2</div>
+  <div class="eyebrow">朱恩言的宝藏大陆 · 竞赛专题 3.2</div>
   <h1>python趣味编程 2026</h1>
   <span class="pill">选择题 + 编程闯关</span><span class="pill">每题按关卡条件争取星级</span>
 </div></header>
-<nav class="nav"><div class="wrap"><a href="index.html">← 宝藏大陆</a><a href="#map">比赛地图</a><a href="#basics">Python 基础</a><a href="#commands">闯关指令</a><a href="#data-types">字符串与列表</a><a href="#examples">例题练习</a><a href="#exam">考场策略</a></div></nav>
+<nav class="nav"><div class="wrap"><a href="#map">比赛地图</a><a href="#basics">Python 基础</a><a href="#commands">闯关指令</a><a href="#data-types">字符串与列表</a><a href="#examples">看图闯关</a><a href="#exam">考场策略</a></div></nav>
 <main class="wrap">
 <section class="section" id="map"><h2>先看比赛地图</h2><p class="lead">依据你提供的《Python趣味编程竞赛规则（线上）》附件：60 分钟，选择题与编程题两部分。编程题目标明确，使用平台已有函数闯关；得分还会看指定知识点和程序简洁性。</p>
   <div class="grid">
     <article class="card"><span class="badge">五年级 · 高年级组</span><h3>按内容逐步准备</h3><p>先复习 Python 基础与平台指令，再补字符串、列表切片和字典。C++ 学过的变量、判断、循环和运算思路可以继续用。</p><p class="muted">低优先级：暂时不学 pandas、CSV、turtle、机器学习或复杂算法。</p></article>
     <article class="card"><span class="badge">星级看关卡要求</span><h3>先读本关的评分条件</h3><p>规则附件写明每题过关可得 1–3 星，每星 2 分；评判会考虑指定知识点和程序是否简洁。附件示意图里也展示了某关的“三星条件”。</p><p class="muted">每题条件可能不同：先满足目标与指定知识点，再按屏幕上的条件调整代码。</p></article>
   </div>
-  <div class="callout notice"><b>资料边界：</b>你给的 DOCX 是 2023 年版本规则，并没有列出可直接照抄的正式编程真题。下面的基础题是按整理稿所列题型做的练习改编，平台路线题是教学示例，都不是官方真题。第六届的最新规则和平台语法以学校/组委会当届说明为准。</div>
+  <div class="callout notice">比赛说明参考 2023 年规则。六道看图题来自平台截图，代码按截图整理，通关条件和星级要求以当届平台为准。</div>
 </section>
 
 <section class="section" id="basics"><h2>模块一：Python 写法与游戏指令</h2><p class="lead">目标：看懂代码块，能把“向前走、转弯、遇到目标就行动”翻译成程序。</p>
@@ -158,7 +99,7 @@ repeat(steps):
  <article class="card" id="commands"><h3>规则附件中的闯关指令</h3><div class="tablewrap"><table><thead><tr><th>指令/写法</th><th>按附件的解释</th><th>练习时检查</th></tr></thead><tbody>
  <tr><td><code>move(n)</code></td><td>向前或向后走 n 步。</td><td>确认当前朝向和步数。</td></tr><tr><td><code>turnLeft()</code><br><code>turnRight()</code></td><td>向左转、向右转。</td><td>转向后角色朝哪边？</td></tr><tr><td><code>attack()</code></td><td>攻击相邻目标，可砍树或顶石头；按附件描述会检查前后左右目标。</td><td>先确认目标是否在可攻击范围。</td></tr><tr><td><code>repeat(n)</code></td><td>重复执行其缩进代码 n 次。</td><td>循环次数、缩进层级。</td></tr><tr><td><code>press()</code></td><td>按下开关。</td><td>角色是否已经到达开关处。</td></tr><tr><td><code>goto(target)</code></td><td>走向某个对象。</td><td>目标名称和路线情况。</td></tr><tr><td><code>dTo(target)</code></td><td>测量水平或垂直方向的距离；不在同一水平线或垂直线上时不能测量。</td><td>先判断对象是否在同一行或同一列。</td></tr><tr><td><code>for x in items:</code></td><td>按顺序遍历序列元素，也可遍历字符串和字典。</td><td>每轮 x 代表当前元素。</td></tr><tr><td><code>if / else</code></td><td>条件成立执行 if 缩进块，否则执行 else 缩进块。</td><td>条件、冒号、两块缩进。</td></tr><tr><td><code>prop</code>、<code>stone.big</code>、<code>not</code></td><td>附件提到读取目标属性、判断石头大小和否定条件。</td><td>对象名、属性名和平台实际语法以测试关卡为准。</td></tr>
  </tbody></table></div><div class="callout"><b>小心：</b>附件里部分命令说明较简略（例如 <code>prop</code> 和对象属性的具体写法）。不要凭空猜语法，先看老师演示或平台测试关卡。</div></article>
- <article class="card" id="route-demo"><h3>路线推演：走到宝箱</h3><p>教学地图：小萝卜从左下角出发，向右走两格，再向上走两格到宝箱。点击按钮逐步执行，看看每一步位置如何改变。</p>
+ <article class="card" id="route-demo"><h3>路线推演：走到宝箱</h3><p>教学地图：朱恩言从左下角出发，向右走两格，再向上走两格到宝箱。点击按钮逐步执行，看看每一步位置如何改变。</p>
    <div class="map" id="mapGrid" aria-label="五乘五路线示意图"></div><div class="step" id="mapStep" aria-live="polite">准备出发：起点在左下角，宝箱在右上方。</div>
    <div class="controls"><button id="nextMove">走下一步</button><button class="secondary" id="resetMap">重新开始</button></div>
    <div class="code">move(1)       <span class="comment"># 向右移动一格（示意）</span>
@@ -193,7 +134,103 @@ for key in treasure:
  </div>
 </section>
 
-<section class="section" id="examples"><h2>例题练习：从基础到组合</h2><p class="lead">这组练习来自你提供的备考整理内容并作了教学化改写，附件本身没有发布这些真题。先自己做，再展开答案核对。</p>
+<section class="section" id="examples">
+<h2>看图闯关</h2>
+<p class="lead">先看角色朝向，用手指走一遍路线，再写代码。展开后可以对照截图里的写法，找找哪一步还需要在平台上验证。</p>
+<article class="card level">
+  <div class="level-map"><img src="python-levels/1.png" loading="lazy" style="width:153.341%" width="1285" height="754" alt="第 1 关地图：拿到三颗宝石"></div>
+  <div><span class="badge">第 1 关 · 转向</span>
+    <h3>拿到三颗宝石</h3><p>角色面朝下。先去左边的宝石，再向上，最后向左。每段走几格？</p>
+    <details><summary>看截图代码和思路</summary>
+      <pre class="code">turnRight()
+move(5)
+turnRight()
+move(5)
+turnLeft()
+move(6)</pre>
+      <p>右转是角色自己的右边。面朝下时右转就朝左，再右转朝上。尺子的中心在第二颗宝石上。</p><a href="python-levels/1.png" target="_blank" rel="noopener">查看完整截图 ↗</a>
+    </details>
+  </div>
+</article>
+<article class="card level">
+  <div class="level-map"><img src="python-levels/2.png" loading="lazy" style="width:194.419%" width="1672" height="754" alt="第 2 关地图：拿宝石，再消灭怪物"></div>
+  <div><span class="badge">第 2 关 · 倒退</span>
+    <h3>拿宝石，再消灭怪物</h3><p>角色面朝左。往前走 5 格拿到宝石后，怎样不转身就回到右侧？</p>
+    <details><summary>看截图代码和思路</summary>
+      <pre class="code">move(5)
+move(-12)
+attack()</pre>
+      <p>从宝石退 5 格回到起点，再退 7 格。图中怪物中心约在起点右侧 6 格，截图写的是退 12 格。先检查能否穿过怪物。若不能，退到怪物左边相邻格就可以尝试 attack()。</p><a href="python-levels/2.png" target="_blank" rel="noopener">查看完整截图 ↗</a>
+    </details>
+  </div>
+</article>
+<article class="card level">
+  <div class="level-map"><img src="python-levels/3.png" loading="lazy" style="width:180.641%" width="1521" height="751" alt="第 3 关地图：分别走完两条通道"></div>
+  <div><span class="badge">第 3 关 · 双角色</span>
+    <h3>分别走完两条通道</h3><p>左边的主角和右边的 hygeia 各负责一列。哪些命令需要写名字？</p>
+    <details><summary>看截图代码和思路</summary>
+      <pre class="code">move(6)
+attack()
+move(5)
+hygeia.turnRight()
+hygeia.move(7)
+hygeia.attack()
+hygeia.move(-11)</pre>
+      <p>前 3 行由主角执行。右边的伙伴面朝右，右转后朝下。最后倒退 11 格，相当于向上走 11 格。对照地图检查两次攻击时是否与怪物相邻。</p><a href="python-levels/3.png" target="_blank" rel="noopener">查看完整截图 ↗</a>
+    </details>
+  </div>
+</article>
+<article class="card level">
+  <div class="level-map"><img src="python-levels/4.png" loading="lazy" style="width:172.759%" width="1465" height="742" alt="第 4 关地图：走过三条走廊"></div>
+  <div><span class="badge">第 4 关 · 重复动作</span>
+    <h3>走过三条走廊</h3><p>截图停在换行的过程中。找出每条走廊都要做的动作，再看下一条走廊相隔几格。</p>
+    <details><summary>看截图代码和思路</summary>
+      <pre class="code">x = 9
+repeat(3):
+    move(x)
+    attack()
+    move(-x)
+    turnLeft()
+    move(4)
+    turnRight()</pre>
+      <p>走进去，再原路退回来，朝向不变。面朝左时左转朝下，走 4 格后右转又朝左。想一想，最后一个怪物消失后还需要换行吗？repeat 是平台提供的写法。</p><a href="python-levels/4.png" target="_blank" rel="noopener">查看完整截图 ↗</a>
+    </details>
+  </div>
+</article>
+<article class="card level">
+  <div class="level-map"><img src="python-levels/5.png" loading="lazy" style="width:183.099%" width="1560" height="763" alt="第 5 关地图：按下四个按钮"></div>
+  <div><span class="badge">第 5 关 · 测距</span>
+    <h3>按下四个按钮</h3><p>四个按钮高低不同。想一想，去的时候用了 dTo，回来时每次都退 7 格，会回到同一排吗？</p>
+    <details><summary>看截图代码和思路</summary>
+      <pre class="code">for i in buttons:
+    move(dTo(i))
+    press()
+    move(-7)
+    turnRight()
+    move(3)
+    turnLeft()</pre>
+      <p>按图中从左到右的顺序，先确认按钮与角色同列。截图固定退 7 格，可能越退越远。可以先把 dTo(i) 存入变量 d，前进 d 格，按下后再退 d 格。最后一个按钮按下后就能停。</p><a href="python-levels/5.png" target="_blank" rel="noopener">查看完整截图 ↗</a>
+    </details>
+  </div>
+</article>
+<article class="card level">
+  <div class="level-map"><img src="python-levels/6.png" loading="lazy" style="width:221.145%" width="1893" height="751" alt="第 6 关地图：独角兽顶大石头，主角按按钮"></div>
+  <div><span class="badge">第 6 关 · 条件判断</span>
+    <h3>独角兽顶大石头，主角按按钮</h3><p>石头有大有小。谁来判断大小？谁去按按钮？试着用两个循环把任务分开。</p>
+    <details><summary>看截图代码和思路</summary>
+      <pre class="code">for i in stones:
+    if i.big:
+        unicorn.goto(i)
+        unicorn.attack()
+for j in buttons:
+    goto(j)
+    press()</pre>
+      <p>第一个循环每次检查一块石头，只有 big 为真才让独角兽行动。第二个循环和第一个循环左边对齐，等石头检查完再按按钮。若把它缩进第一个循环里，会重复按几轮？</p><a href="python-levels/6.png" target="_blank" rel="noopener">查看完整截图 ↗</a>
+    </details>
+  </div>
+</article>
+</section>
+<section class="section"><h2>基础练习：从运算到组合</h2>
  <article class="card"><span class="badge">练习 1 · 余数</span><h3>输入一个正整数，输出它除以 5 的余数。</h3><p>样例：输入 <code>12</code>，输出 <code>2</code>。想一想：输入得到的是文字，如何转成整数？</p><button class="secondary reveal" data-target="ans1">展开参考答案</button><div class="answer" id="ans1"><div class="code">x = int(input())  <span class="comment"># 读入文字并转换成整数</span>
 print(x % 5)       <span class="comment"># % 计算余数</span></div>解析：先用 <code>input()</code> 读入，再用 <code>int()</code> 转整数，最后取余并输出。</div></article>
  <article class="card" style="margin-top:14px"><span class="badge">练习 2 · 列表统计</span><h3>输入一行空格分隔的身高，输出最大身高与最小身高的差。</h3><p>样例：输入 <code>168 152 140 179 155</code>，输出 <code>39</code>。请先用熟悉的写法完成，再考虑是否能简化。</p><button class="secondary reveal" data-target="ans2">展开参考答案</button><div class="answer" id="ans2"><div class="code">heights = list(map(int, input().split()))
@@ -218,7 +255,7 @@ else:
  </div></section>
 
 <section class="section" id="exam"><h2>最后带走这张清单</h2><div class="card"><ul><li>看清题目目标、对象名和关卡星级条件。</li><li>先把动作顺序说出来，再写代码。</li><li>检查冒号、缩进、循环次数和方向。</li><li>确认条件中的对象属性与平台演示一致。</li><li>代码通过后，查看是否用到了指定知识点。</li><li>留意时间，按监考老师要求提交；交卷后不能重新进入。</li></ul></div></section>
-<p class="footer"><a class="toplink" href="index.html">返回小萝卜的宝藏大陆</a> · <a class="toplink" href="#top">回到顶部 ↑</a></p>
+<p class="footer"><a class="toplink" href="#top">回到顶部 ↑</a></p>
 </main>
 <script>
 (function(){
@@ -257,70 +294,6 @@ else:
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true')setToc(false);});
 })();
 </script>
-<!-- kg-toc-js-start -->
-<script>
-/* 左侧目录：自动收起 / 悬停展开 */
-(function(){
-  var sb=document.getElementById('kg-sidebar');
-  var tg=document.getElementById('kg-sb-toggle');
-  var x=document.getElementById('kg-sb-x');
-  var mask=document.getElementById('kg-sb-mask');
-  if(!sb||!tg) return;
-  var open = document.body.classList.contains('kg-sb-open');
-  function setOpen(v){
-    open=v;
-    if(v){document.body.classList.add('kg-sb-open');}
-    else{document.body.classList.remove('kg-sb-open');}
-  }
-  tg.addEventListener('mouseenter',function(){setOpen(true);});
-  tg.addEventListener('focus',function(){setOpen(true);});
-  tg.addEventListener('click',function(e){e.stopPropagation();setOpen(!open);});
-  if(x){x.addEventListener('click',function(e){e.stopPropagation();setOpen(false);});}
-  if(mask){mask.addEventListener('click',function(){setOpen(false);});}
-  sb.addEventListener('mouseenter',function(){setOpen(true);});
-  sb.addEventListener('mouseleave',function(){setOpen(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
-})();
-</script>
-<!-- kg-toc-js-end -->
-<!-- kg-eggy-start -->
-<div id="kg-eggy" title="按住向右下角拉满1.5秒，松手起飞！轻点10次放烟花，30次大惊喜">
-  <svg width="70" height="84" viewBox="0 0 100 120">
-    <ellipse class="kg-hat" cx="50" cy="30" rx="26" ry="18" fill="#0ea5e9" stroke="#0284c7" stroke-width="2"/>
-    <path class="kg-hat" d="M20 30 Q50 22 80 30 L74 34 Q50 28 26 34 Z" fill="#0284c7"/>
-    <ellipse class="kg-hat" cx="50" cy="30" rx="42" ry="6" fill="#0ea5e9" opacity=".9"/>
-    <ellipse class="kg-hat" cx="50" cy="28" rx="26" ry="16" fill="#38bdf8" opacity=".4"/>
-    <circle class="kg-hat" cx="50" cy="12" r="5" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-    <ellipse class="kg-egg-body" cx="50" cy="74" rx="40" ry="42" fill="#fde047" stroke="#0ea5e9" stroke-width="3.5"/>
-    <ellipse cx="36" cy="50" rx="12" ry="8" fill="#fef9c3" opacity=".6"/>
-    <g id="kg-eggy-eyes">
-      <circle id="kg-eye-l" cx="36" cy="66" r="11" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>
-      <circle id="kg-eye-r" cx="64" cy="66" r="11" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>
-      <circle id="kg-pupil-l" cx="36" cy="68" r="5.5" fill="#1e293b"/>
-      <circle id="kg-pupil-r" cx="64" cy="68" r="5.5" fill="#1e293b"/>
-      <circle cx="38" cy="65" r="2" fill="#fff"/>
-      <circle cx="66" cy="65" r="2" fill="#fff"/>
-    </g>
-    <path d="M28 60 Q26 54 24 56" stroke="#1e293b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <path d="M33 58 Q33 52 35 53" stroke="#1e293b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <path d="M67 58 Q67 52 65 53" stroke="#1e293b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <path d="M72 60 Q74 54 76 56" stroke="#1e293b" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <circle cx="22" cy="76" r="5.5" fill="#fb7185" opacity=".55"/>
-    <circle cx="78" cy="76" r="5.5" fill="#fb7185" opacity=".55"/>
-    <ellipse class="kg-tear" cx="27" cy="83" rx="2.8" ry="4.2" fill="#38bdf8"/>
-    <ellipse class="kg-tear" cx="73" cy="83" rx="2.8" ry="4.2" fill="#38bdf8"/>
-    <path id="kg-eggy-mouth" d="M42 84 Q50 90 58 84" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <rect class="kg-leg" x="37" y="106" width="7" height="8" fill="#fde047"/>
-    <rect class="kg-leg" x="56" y="106" width="7" height="8" fill="#fde047"/>
-    <rect x="34" y="112" width="13" height="8" rx="3" fill="#1e293b"/>
-    <rect x="53" y="112" width="13" height="8" rx="3" fill="#1e293b"/>
-    <g class="kg-dirt"><circle cx="26" cy="72" r="5" fill="#292524" opacity=".8"/><circle cx="46" cy="82" r="4" fill="#292524" opacity=".7"/><circle cx="64" cy="80" r="5.5" fill="#292524" opacity=".75"/><circle cx="33" cy="88" r="3.5" fill="#292524" opacity=".6"/><circle cx="72" cy="70" r="4" fill="#292524" opacity=".65"/></g>
-    <g class="kg-smoke"><circle cx="50" cy="12" r="7" fill="#9ca3af" opacity=".5"/><circle cx="62" cy="6" r="5" fill="#9ca3af" opacity=".35"/><circle cx="40" cy="4" r="4" fill="#9ca3af" opacity=".3"/></g>
-  </svg>
-</div>
-<!-- kg-eggy-end -->
-<!-- kg-eggy-js-start -->
-<script src="assets/eggy.js" defer></script>
-<!-- kg-eggy-js-end -->
+
 </body>
 </html>

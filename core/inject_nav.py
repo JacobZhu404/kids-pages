@@ -12,9 +12,6 @@ from pathlib import Path
 
 PUBLIC_DIR = Path(__file__).parent.parent / "public"
 
-# 当前正在注入的页面（build_sidebar_html 高亮用）
-CURRENT_PAGE = ""
-
 # 页面 → 所属主题（dfs / tree / p11962 / cbt / full）
 PAGES = {
     "gesp6-dfs-bfs.html": "dfs",
@@ -45,65 +42,11 @@ TOPIC_LABELS = {
     "python-fun": ("3.2 python趣味编程 2026", "topic-python-fun"),
 }
 
-# 每个页面在侧边栏里显示的名字（短名）
-PAGE_SHORT_NAMES = {
-    "gesp6-dfs-bfs.html": "千问 · 深搜广搜通关站",
-    "dsfs-bfs-walkthrough.html": "WorkBuddy · 深搜广搜",
-    "dfs-bfs/index.html": "TRAE · 深搜广搜互动",
-    "gesp6-tree-intro.html": "千问 · 树入门",
-    "gesp6-tree-basics.html": "WorkBuddy · 树基础",
-    "tree-basics/index.html": "TRAE · 树基础互动",
-    "gesp6-p11962-tutorial.html": "千问 · 树上漫步",
-    "p11962-tree-walk.html": "WorkBuddy · 树上漫步",
-    "tree-stroll/index.html": "TRAE · 树上漫步互动",
-    "gesp6-cbt-counter.html": "千问 · 完全二叉计数",
-    "cbt-counter-tutorial.html": "WorkBuddy · 完全二叉计数",
-    "cbt-counter/index.html": "TRAE · 完全二叉计数互动",
-    "gesp6-full-tree-counter.html": "千问 · 满二叉子树计数",
-    "digital-literacy.html": "数智素养 · 考试准备",
-    "digital-practice.html": "数智素养 · 练习库",
-    "python-fun-competition.html": "python趣味编程 2026",
-}
-
 NAV_CSS = """<style id="kg-nav-style">
 #kg-nav{position:fixed;top:0;left:0;right:0;z-index:99999;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:46px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;box-sizing:border-box;}
 #kg-nav .kg-home{color:#0284c7;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;}
-#kg-nav.kg-nav-standalone{justify-content:flex-start;gap:16px;}
-#kg-nav.kg-nav-standalone~#kg-sidebar{display:none;}
-#kg-nav .kg-back{color:#475569;text-decoration:none;padding:4px 10px;border-radius:999px;font-size:12px;white-space:nowrap;}
-#kg-nav .kg-back:hover{background:#e0f2fe;color:#0284c7;}
-#kg-nav .kg-topics{display:flex;gap:6px;}
-#kg-nav .kg-topics a{color:#475569;text-decoration:none;padding:4px 10px;border-radius:999px;font-size:12px;white-space:nowrap;transition:background .15s,color .15s;}
-#kg-nav .kg-topics a:hover{background:#e0f2fe;color:#0284c7;}
-#kg-nav .kg-topics a.kg-active{background:#0ea5e9;color:#fff;}
 body{padding-top:46px;}
-@media(max-width:520px){#kg-nav .kg-home{font-size:13px;}#kg-nav .kg-topics a{padding:3px 7px;font-size:11px;}}
 
-/* 左侧目录：默认收起，悬停把手/移入滑出 */
-#kg-sidebar{position:fixed;left:0;top:46px;bottom:0;width:248px;background:#f8faff;border-right:1px solid #dce6f1;box-shadow:8px 0 28px rgba(32,48,71,.12);z-index:99990;overflow-y:auto;padding:30px 12px 28px;box-sizing:border-box;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;transform:translateX(-102%);transition:transform .24s cubic-bezier(.2,.7,.25,1);}
-body.kg-sb-open #kg-sidebar{transform:translateX(0);}
-#kg-sidebar::-webkit-scrollbar{width:6px;}
-#kg-sidebar::-webkit-scrollbar-thumb{background:#bae6fd;border-radius:3px;}
-#kg-sidebar .kg-sb-home{display:block;font-weight:800;font-size:14px;color:#3147b9;text-decoration:none;padding:9px 11px;border-radius:11px;background:#eaf0ff;margin-bottom:12px;transition:background .15s,transform .15s;}
-#kg-sidebar .kg-sb-home:hover{background:#dfe7ff;transform:translateY(-1px);}
-#kg-sidebar .kg-sb-topic{font-weight:800;font-size:12px;color:#50617a;padding:13px 10px 5px;letter-spacing:.02em;}
-#kg-sidebar a.kg-sb-page{display:block;font-size:13px;color:#35445b;text-decoration:none;padding:7px 10px;border-radius:8px;margin:2px 0;line-height:1.45;transition:background .15s,color .15s;}
-#kg-sidebar a.kg-sb-page:hover{background:#edf1ff;color:#344bc2;}
-#kg-sidebar a.kg-sb-page.kg-sb-active{background:#4263eb;color:#fff;font-weight:700;box-shadow:0 3px 10px #4263eb33;}
-#kg-sidebar a:focus-visible,#kg-sidebar button:focus-visible,#kg-sb-toggle:focus-visible{outline:3px solid #f0a323;outline-offset:2px;}
-/* ✕ 收起按钮 */
-#kg-sidebar #kg-sb-x{position:sticky;top:0;float:right;margin:-24px 0 0;width:22px;height:22px;border:none;border-radius:6px;background:#e0f2fe;color:#0369a1;font-size:12px;line-height:1;cursor:pointer;z-index:2;}
-#kg-sidebar #kg-sb-x:hover{background:#fecaca;color:#b91c1c;}
-/* ☰ 展开把手：收起时留在左缘 */
-#kg-sb-toggle{position:fixed;left:0;top:46px;bottom:0;width:20px;z-index:99989;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:transparent;}
-#kg-sb-toggle .kg-sb-tg-ic{display:block;writing-mode:vertical-rl;font-size:14px;color:#4058d8;background:rgba(255,255,255,.94);padding:10px 4px;border:1px solid #dce6f1;border-left:0;border-radius:0 9px 9px 0;box-shadow:0 3px 12px rgba(32,48,71,.14);transition:background .15s,color .15s;}
-#kg-sb-toggle:hover .kg-sb-tg-ic{background:#4263eb;color:#fff;}
-/* 半透明遮罩：展开时盖在内容上，点击可收起 */
-.kg-sb-mask{position:fixed;left:0;top:46px;right:0;bottom:0;background:rgba(15,23,42,.25);z-index:99988;opacity:0;pointer-events:none;transition:opacity .26s;}
-body.kg-sb-open .kg-sb-mask{opacity:1;pointer-events:auto;}
-/* 内容永远不左右移动：padding 固定，sidebar 覆盖在内容上方 */
-body{padding-left:24px;}
-@media(max-width:860px){#kg-sidebar{display:none;}#kg-sb-toggle{display:none;}.kg-sb-mask{display:none;}body{padding-left:0!important;}}
 </style>"""
 
 EGGY_CSS = """<style id="kg-eggy-style">
@@ -147,61 +90,13 @@ EGGY_CSS = """<style id="kg-eggy-style">
 </style>"""
 
 
-def build_nav_html(current_topic: str, home_path: str) -> str:
-    if current_topic == "digital":
-        # This is a standalone long-form topic. Keep its authored sticky section nav;
-        # provide a compact site/home switcher instead of duplicating all anchors.
-        prefix = home_path[:-len("index.html")] if home_path.endswith("index.html") else ""
-        return (
-            "<!-- kg-nav-start -->\n"
-            '<nav id="kg-nav" class="kg-nav-standalone">'
-            f'<a class="kg-home" href="{home_path}">🏠 秘密基地</a>'
-            f'<a class="kg-back" href="{prefix}digital-literacy.html">考试准备教程</a>'
-            f'<a class="kg-back" href="{prefix}digital-practice.html">13题练习库</a>'
-            "</nav>\n<!-- kg-nav-end -->"
-        )
-    prefix = home_path[:-len("index.html")] if home_path.endswith("index.html") else ""
-    topics_html = ""
-    for key, (label, anchor) in TOPIC_LABELS.items():
-        active = ' class="kg-active"' if key == current_topic else ""
-        target = f"{prefix}digital-literacy.html" if anchor == "digital-literacy.html" else f"{home_path}#{anchor}"
-        topics_html += f'<a href="{target}"{active}>{label}</a>'
+def build_nav_html(home_path: str) -> str:
     return (
         "<!-- kg-nav-start -->\n"
-        '<nav id="kg-nav">\n'
-        f'  <a class="kg-home" href="{home_path}">秘密基地</a>\n'
-        f'  <div class="kg-topics">{topics_html}</div>\n'
-        "</nav>\n"
+        f'<nav id="kg-nav" aria-label="站点导航"><a class="kg-home" '
+        f'href="{home_path}">← 返回主页</a></nav>\n'
         "<!-- kg-nav-end -->"
     )
-
-
-def build_sidebar_html(current_topic: str, prefix: str) -> str:
-    """左侧目录（覆盖式自动隐藏）。prefix: 相对当前页回到 public 根的路径（如 "" 或 "../"）。"""
-    if current_topic == "digital":
-        return "<!-- kg-sb-start --><!-- kg-sb-end -->"
-    parts = ["<!-- kg-sb-start -->"]
-    # ☰ 展开把手：始终留在左侧边缘
-    parts.append('<button id="kg-sb-toggle" title="展开目录" aria-label="展开目录"><span class="kg-sb-tg-ic">☰</span></button>')
-    # 半透明遮罩：点击收起（覆盖内容但不挡住 sidebar）
-    parts.append('<div class="kg-sb-mask" id="kg-sb-mask"></div>')
-    parts.append('<aside id="kg-sidebar">')
-    # ✕ 收起按钮
-    parts.append('<button id="kg-sb-x" title="收起目录" aria-label="收起目录">✕</button>')
-    home = prefix + "index.html"
-    parts.append(f'<a class="kg-sb-home" href="{home}">🏠 秘密基地</a>')
-    for key, (label, anchor) in TOPIC_LABELS.items():
-        parts.append(f'<div class="kg-sb-topic">📍 {label}</div>')
-        # 主题下的所有页面
-        page_list = [p for p, t in PAGES.items() if t == key]
-        for rel in page_list:
-            active = ' kg-sb-active' if rel == CURRENT_PAGE else ""
-            url = prefix + rel
-            short = PAGE_SHORT_NAMES.get(rel, rel)
-            parts.append(f'<a class="kg-sb-page{active}" href="{url}">· {short}</a>')
-    parts.append("</aside>")
-    parts.append("<!-- kg-sb-end -->")
-    return "\n".join(parts)
 
 
 TOC_JS = """<!-- kg-toc-js-start -->
@@ -631,16 +526,16 @@ def eggy_script_tag(prefix: str = "") -> str:
 def ensure_page_meta(html: str, rel_path: str) -> str:
     """Add useful browser theme and social-preview metadata without overwriting authored tags."""
     title_match = re.search(r"<title>(.*?)</title>", html, flags=re.I | re.S)
-    title_overrides = {"digital-practice.html": "数智素养练习库｜小萝卜的秘密花园"}
-    title = title_overrides.get(rel_path) or (re.sub(r"\s+", " ", title_match.group(1)).strip() if title_match else "小萝卜的宝藏大陆")
+    title_overrides = {"digital-practice.html": "数智素养练习库｜朱恩言的秘密花园"}
+    title = title_overrides.get(rel_path) or (re.sub(r"\s+", " ", title_match.group(1)).strip() if title_match else "朱恩言的宝藏大陆")
     if rel_path == "digital-practice.html" and title_match:
         html = html[:title_match.start()] + f"<title>{title}</title>" + html[title_match.end():]
     descriptions = {
-        "index.html": "小萝卜的宝藏大陆：收集错题本、C++ 编程教程、树与搜索算法互动课，以及数智素养考试练习。",
-        "digital-literacy.html": "用 turtle 递归画树、用 pandas 分析 CSV：小萝卜的数智素养考试准备互动教程。",
+        "index.html": "朱恩言的宝藏大陆：收集错题本、C++ 编程教程、树与搜索算法互动课，以及数智素养考试练习。",
+        "digital-literacy.html": "用 turtle 递归画树、用 pandas 分析 CSV：朱恩言的数智素养考试准备互动教程。",
         "digital-practice.html": "递归绘图与数据统计练习库：13 道 Python 练习，附解析、答案、CSV 与下载代码。",
     }
-    description = descriptions.get(rel_path, f"{title}：小萝卜的宝藏大陆互动学习教程，配有图解、动画和练习。")
+    description = descriptions.get(rel_path, f"{title}：朱恩言的宝藏大陆互动学习教程，配有图解、动画和练习。")
     page_path = "" if rel_path == "index.html" else rel_path
     if page_path.endswith("index.html"):
         page_path = page_path[:-len("index.html")]
@@ -731,8 +626,6 @@ def normalize_slots(html: str) -> str:
 
 
 def inject_page(rel_path: str, topic: str):
-    global CURRENT_PAGE
-    CURRENT_PAGE = rel_path
     fpath = PUBLIC_DIR / rel_path
     if not fpath.exists():
         print(f"  ✘ 缺失: {rel_path}")
@@ -777,19 +670,18 @@ def inject_page(rel_path: str, topic: str):
         print(f"  ⚠ 无 </head>，跳过 CSS 注入: {rel_path}")
 
     # 注入导航栏 + 左侧目录 HTML 到 <body ...> 后
-    nav_html = build_nav_html(topic, home)
-    side_html = build_sidebar_html(topic, "../" * depth)
+    nav_html = build_nav_html(home)
     m = re.search(r"<body[^>]*>", html)
     if m:
         pos = m.end()
-        html = html[:pos] + "\n" + nav_html + "\n" + side_html + "\n" + html[pos:]
+        html = html[:pos] + "\n" + nav_html + "\n" + html[pos:]
     else:
         print(f"  ⚠ 无 <body> 标签，跳过导航栏/侧边栏注入: {rel_path}")
 
     mascot = "" if topic == "python-fun" else EGGY_HTML + "\n" + eggy_script_tag(prefix)
     # 注入互动蛋仔 HTML+JS 到 </body> 前（先注入侧边栏交互脚本）
     if "</body>" in html:
-        html = html.replace("</body>", TOC_JS + "\n" + mascot + "\n</body>", 1)
+        html = html.replace("</body>", mascot + "\n</body>", 1)
     else:
         print(f"  ⚠ 无 </body>，跳过蛋仔注入: {rel_path}")
 
@@ -803,7 +695,6 @@ def inject_page(rel_path: str, topic: str):
 
 def inject_home():
     """首页 index.html：注入左侧目录 + 蛋仔；已存在的 kg-sb 区块与 body 标签原样保留。"""
-    global CURRENT_PAGE
     fpath = PUBLIC_DIR / "index.html"
     if not fpath.exists():
         print("  ✘ 缺失: index.html")
